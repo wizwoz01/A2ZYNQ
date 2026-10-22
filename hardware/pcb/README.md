@@ -6,11 +6,12 @@ one in [../RED_PROTO_CARD_WIRING.md](../RED_PROTO_CARD_WIRING.md) and the
 and the Smart Zynq SP plugs straight onto the card, so there are no ribbon
 cables and no hand wiring.
 
-> **Status: rev 1.0, boards ordered, not built yet.** The board passes KiCad's DRC with no
-> errors, and I checked every pad against the CSV netlists. The first
-> boards have not been through the Apple yet, so treat rev 1.0 as a
-> prototype: order the minimum quantity and do the meter checks below before
-> it goes near the IIe.
+> **Status: rev 1.0, built and working.** I've assembled one and it runs in
+> my IIe. The Smart Zynq on it is still powered from its own USB-C: I haven't
+> fitted D1 and JP1 yet, so the Apple +5V link is the one part of the card
+> that's untested. Leave JP1 open until I've tried it (see
+> [The 5 V link](#the-5-v-link-jp1-and-d1-optional)), and do the meter
+> checks below before a new card goes near the Apple.
 
 ## Order it
 
@@ -124,6 +125,9 @@ D1 stops USB power from back-feeding the Apple. Read
 [docs/power.md](../../boards/a2n20v2-SmartZynq/docs/power.md) before doing
 this: check the board's current on USB first, check 4.6 V or more at pin 39
 under load, and keep DIP switch 3 ON.
+
+I haven't done this on my own card yet. It's the next thing I'm trying, and
+I'll update this section once it's tested.
 
 ## Before it goes in the Apple
 

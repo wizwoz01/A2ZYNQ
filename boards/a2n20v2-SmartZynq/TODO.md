@@ -5,19 +5,19 @@ Newest notes at the top of each section.
 
 ## Next up
 
-- [ ] **Build the rev 1.0 PCB** ([hardware/pcb](../../hardware/pcb)). Boards
-      are ordered; waiting on delivery. Then: assemble one, meter checks
-      from the PCB README, card test disk on the IIe, check the header stack
-      height and the clearance under the Smart Zynq, and write up what needs
-      changing for rev 1.1. Add photos to the README when it works.
+- [ ] **Power from the Apple's +5V on the rev 1.0 PCB.** Measure the
+      board's current on USB, fit D1 (1N5822) and close JP1, then check for
+      4.6 V or more at U13 pin 39 under load with DIP switch 3 ON. See
+      [docs/power.md](docs/power.md) and the
+      [PCB README](../../hardware/pcb/README.md#the-5-v-link-jp1-and-d1-optional).
+      Update both when it's done.
+- [ ] Photos of the assembled PCB for the main README, and notes for a
+      rev 1.1 if anything on rev 1.0 needs changing.
 - [ ] **Test the SSC network bridge on the real Apple.** It passes in
       simulation (`tests/bus_timing/run.sh sscnet`) and the board side is
       deployed. Still to do: `PR#2` / `IN#2` with `nc <board-ip> 6551`, a
       BASIC listing saved to a file on the PC, and a program pasted in with
       `ssc_cr_delay_ms=150`. Then try a real terminal program on the Apple.
-- [ ] **Power from the Apple's +5V**, with a Schottky (or ideal diode) in the
-      line, after measuring the board's current on USB. See
-      [docs/power.md](docs/power.md). Update the wiring notes when done.
 
 ## Later / ideas
 
@@ -53,6 +53,9 @@ Newest notes at the top of each section.
 
 ## Done
 
+- [x] Rev 1.0 PCB ([hardware/pcb](../../hardware/pcb)) assembled and working
+      in the IIe, with the Smart Zynq plugged on top and still powered from
+      its own USB-C (D1 and JP1 not fitted yet).
 - [x] The hard disk never boots by itself: its firmware no longer carries the
       power-up scan's `$3C` byte, so the IIe always reaches the Disk II and
       the menu, whatever slot the hard disk is in (it autobooted Total Replay

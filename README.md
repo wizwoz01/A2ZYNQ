@@ -4,9 +4,10 @@
 
 A2ZYNQ is my port of the [A2FPGA](https://github.com/a2fpga/a2fpga_core)
 Multicard core to the **Smart Zynq SP**, a small Xilinx Zynq-7020 board with
-a dual-core ARM, DDR3, HDMI, Ethernet and an SD card slot. A hand-wired proto
-card sits in an Apple II slot and connects the Apple bus to the Zynq with a
-pair of ribbon cables. The FPGA side runs the A2FPGA core (the same one the
+a dual-core ARM, DDR3, HDMI, Ethernet and an SD card slot. A slot card sits
+in the Apple II and connects the Apple bus to the Zynq: either my rev 1.0
+PCB, with the Smart Zynq plugged straight on top, or the hand-wired proto
+card it grew out of, with a pair of ribbon cables. The FPGA side runs the A2FPGA core (the same one the
 A2N20v2 card uses) and answers for every empty slot in the machine. The ARM
 side runs Linux and a small service program, `a2hostd`, that serves disk
 images from the SD card, does the networking and runs the boot menu.
@@ -20,11 +21,11 @@ onto it from my PC over FTP. One card does all of it.
 ```
  Apple IIe slot                          Smart Zynq SP
 +--------------------+   2x 40-pin    +-----------------------------------------+
-|  proto card        |   ribbons      |  PL (FPGA)                PS (ARM)      |
+|  slot card         |   headers      |  PL (FPGA)                PS (ARM)      |
 |  5x SN74LVC245A    |===============>|  A2FPGA core      SPI     Linux         |
 |  6x NPN open-coll. |<===============|  - Disk II        over    a2hostd       |
-|  /RES sense        |   + ground     |  - ProDOS HDD     AXI <=> - disk images |
-+--------------------+   bundle       |  - SSC, Uthernet          - disk menu   |
+|  /RES sense        |                |  - ProDOS HDD     AXI <=> - disk images |
++--------------------+                |  - SSC, Uthernet          - disk menu   |
                                       |  - Mockingboard           - FTP, telnet |
                                       |  - SuperSprite            - SSC bridge  |
                                       |  - HDMI video/audio       - Ethernet    |
@@ -134,8 +135,8 @@ unenhanced IIe:
 | Super Serial Card registers | works (card test) |
 | SSC over the network (TCP 6551) | works in simulation, real-Apple test still on my list |
 | Apple IIgs, enhanced IIe, II+ | not tested. The IIgs signals (M2SEL, M2B0) are wired on the card, but I've never tried it. IIgs mode is off by default because DIP switch 4 hides the HDMI debug numbers instead (one setting in `top.sv` swaps it back) |
-| Powering the board from the Apple's +5V | not done yet, see [the power notes](boards/a2n20v2-SmartZynq/docs/power.md) first |
-| The rev 1.0 PCB | ordered, waiting on the boards; see [Work in progress](#work-in-progress) |
+| The rev 1.0 PCB | built and working; the Smart Zynq still runs on its own USB-C power |
+| Powering the board from the Apple's +5V | next on my list, through D1 and JP1 on the PCB (not fitted yet). See [the power notes](boards/a2n20v2-SmartZynq/docs/power.md) first |
 
 Known limits on an unenhanced IIe (these are the machine, not the card):
 anything built for the 65C02 (ProDOS 8 2.x, Contiki, the C versions of the
@@ -146,11 +147,10 @@ The open items are in [boards/a2n20v2-SmartZynq/TODO.md](boards/a2n20v2-SmartZyn
 
 ## Work in progress
 
-The firmware, the gateware and the hand-wired card all work today. The
-hardware is where most of the open work is, so here's where things stand
-and what I'm planning next.
+The firmware, the gateware, the hand-wired proto card and now the rev 1.0
+PCB all work. Here's where things stand and what I'm planning next.
 
-### The PCB (rev 1.0, waiting on boards)
+### The PCB (rev 1.0, built and working)
 
 The red proto card works, but it's an evening of point-to-point wiring and
 two ribbon cables hanging out of the Apple. So I laid out a real card:
@@ -164,28 +164,29 @@ Where it's at:
 - [x] Layout done, KiCad DRC clean, every pad checked against the netlist
       CSVs in [hardware/](hardware/).
 - [x] Gerbers, BOM and an assembly sheet in [hardware/pcb](hardware/pcb).
-- [x] Boards ordered from the fab.
-- [ ] **Waiting on delivery.** Nothing below this line has happened yet.
-- [ ] Assemble the first card, do the meter checks from the PCB README
-      before it goes anywhere near the IIe.
-- [ ] Bring-up in the Apple: card test disk, Disk II boot, hard disk,
-      Mockingboard, Uthernet, all the things the proto card already passes.
-- [ ] Check the fit: header stack height, standoffs, clearance between the
-      Smart Zynq's through-hole pins and the transistors underneath, and
-      whether the card clears its neighbours in the slots.
-- [ ] Fix whatever rev 1.0 gets wrong and post a rev 1.1 with photos.
+- [x] Boards made by the fab.
+- [x] First card assembled.
+- [x] **It works in my IIe.** The Smart Zynq sits on top and still runs
+      from its own USB-C, exactly like it did with the proto card.
+- [ ] **Next: power from the Apple.** Fit D1 and JP1 so the Smart Zynq
+      runs off the Apple's +5V and the USB-C cable can go (see below).
+- [ ] Photos of the finished card for this page.
+- [ ] Roll anything I'd change into a rev 1.1.
 
-**Until I've built one and it passes, treat rev 1.0 as untested.** If you
-want to build something right now, build the proto card; the wiring notes
-are complete and that's the version I've been running for weeks.
+So rev 1.0 is good to build from the files in [hardware/pcb](hardware/pcb).
+For now leave **JP1 open** and power the Smart Zynq from its USB-C, the way
+mine runs, until I've tried the 5 V link. The proto card still works too,
+and its wiring notes are complete if you'd rather hand-wire one.
 
 ### Other things I'm working toward
 
-- **Powering the Smart Zynq from the Apple.** The PCB has an optional
-  Schottky diode and jumper (D1, JP1) to feed the board from the Apple's
-  +5V. It ships open and stays that way until I've measured the current
-  draw on USB and tried it on the bench. Notes in
-  [power.md](boards/a2n20v2-SmartZynq/docs/power.md).
+- **Powering the Smart Zynq from the Apple** is next. The PCB has spots
+  for a Schottky diode and a jumper (D1, JP1) that feed the board from the
+  Apple's +5V. On my card they aren't fitted yet. First I'll measure the
+  board's current on USB, then fit D1, close JP1 and check for 4.6 V or
+  more at the Smart Zynq's 5 V pin under load. Notes in
+  [power.md](boards/a2n20v2-SmartZynq/docs/power.md) and the
+  [PCB README](hardware/pcb/README.md#the-5-v-link-jp1-and-d1-optional).
 - **SSC network bridge on the real Apple.** It passes in simulation; the
   real IIe test is next on my list.
 - **Other machines.** Enhanced IIe, II+, and the IIgs (the IIgs signals are
@@ -210,13 +211,17 @@ hear how it went, especially on a machine I haven't tried.
 
 - An Apple II with a free slot. Mine is a IIe.
 - A **Smart Zynq SP** board (XC7Z020-1CLG484) and a USB-C cable/charger for it.
-- The **red proto card**, hand-wired per [hardware/RED_PROTO_CARD_WIRING.md](hardware/RED_PROTO_CARD_WIRING.md):
-  five SN74LVC245A, seven 2N3904s, a few resistors, two 2x20 headers and two
-  40-pin ribbon cables. Parts list in [hardware/BOM.csv](hardware/BOM.csv).
-  **Use real SN74LVC245A for the data bus.** Auto-direction translators
-  (TXB0108, TXS0108E) do not work, I tried both.
-  (Or the [PCB version](hardware/pcb) once I've confirmed it works, see
-  [Work in progress](#work-in-progress).)
+- The **slot card**, one of:
+  - the **PCB** in [hardware/pcb](hardware/pcb) (rev 1.0, built and
+    working): send the Gerber zip to a fab, solder it up, and the Smart Zynq
+    plugs straight on top. Parts list in the same folder.
+  - the **red proto card**, hand-wired per
+    [hardware/RED_PROTO_CARD_WIRING.md](hardware/RED_PROTO_CARD_WIRING.md):
+    five SN74LVC245A, seven 2N3904s, a few resistors, two 2x20 headers and
+    two 40-pin ribbon cables. Parts list in [hardware/BOM.csv](hardware/BOM.csv).
+
+  Either way, **use real SN74LVC245A for the data bus.** Auto-direction
+  translators (TXB0108, TXS0108E) do not work, I tried both.
 - A microSD card (4 GB or bigger) for Linux and your disk images.
 - An HDMI monitor, and an Ethernet cable if you want FTP and networking.
 - To build from source: a Linux PC with **Vivado 2024.2** (the free
@@ -230,8 +235,10 @@ hear how it went, especially on a machine I haven't tried.
 2. **Make the SD card.** [docs/INSTALLING.md](docs/INSTALLING.md) covers
    writing Xillinux, putting the bitstream, device tree and `a2hostd` on it,
    and updating a running board later over the network.
-3. **Wire the proto card**, check it with a meter before anything goes near
-   the Apple, and plug it in with everything powered off.
+3. **Build the card** (the PCB or the hand-wired proto card), check it with
+   a meter before anything goes near the Apple (the
+   [PCB README](hardware/pcb/README.md#before-it-goes-in-the-apple) has the
+   list), and plug it in with everything powered off.
 4. **Power up**: board first (USB-C), wait about 40 seconds, then the Apple.
 5. **Use it**: [docs/USER_GUIDE.md](docs/USER_GUIDE.md) explains every card
    with examples you can type in.
@@ -266,7 +273,7 @@ A2ZYNQ/
     core/              A2FPGA core documentation (from upstream, with my notes)
     images/            HDMI captures used in this README
   hardware/            proto card wiring, BOM, pin maps, schematic (PDF)
-    pcb/               the card as a PCB: KiCad board, Gerbers, BOM (rev 1.0, untested)
+    pcb/               the card as a PCB: KiCad board, Gerbers, BOM (rev 1.0, works)
   tests/
     bus_timing/        xsim testbenches for the bus, Disk II, HDD, menu, SSC bridge...
     cardtest/          Apple II test program for slots 2-7 (cc65)

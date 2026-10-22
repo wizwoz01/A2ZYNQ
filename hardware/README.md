@@ -38,7 +38,7 @@ The full parts list is in [BOM.csv](BOM.csv).
 | [open_collector_netlist.csv](open_collector_netlist.csv) | Q1-Q6: which FPGA pin drives which Apple control line |
 | [discrete_input_netlist.csv](discrete_input_netlist.csv) | Q7, the /RES sense stage |
 | [schematics/](schematics/) | the schematic as a PDF ([red_proto_card_schematic.pdf](schematics/red_proto_card_schematic.pdf)) |
-| [pcb/](pcb/) | the same circuit as a real PCB the Smart Zynq plugs straight onto: Gerbers, BOM, KiCad board (rev 1.0, not built yet) |
+| [pcb/](pcb/) | the same circuit as a real PCB the Smart Zynq plugs straight onto: Gerbers, BOM, KiCad board (rev 1.0, built and working) |
 
 ## The rules I won't bend
 
