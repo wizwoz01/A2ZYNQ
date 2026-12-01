@@ -2,9 +2,9 @@
 
 **One Apple II slot, seven peripheral cards, running on a Smart Zynq SP.**
 
-<img width="2517" height="2160" alt="image" src="https://github.com/user-attachments/assets/282f384b-407b-4c76-84dc-fa45fd8b5d8c" />
+<img width="600" alt="A2ZYNQ card" src="https://github.com/user-attachments/assets/282f384b-407b-4c76-84dc-fa45fd8b5d8c" />
 
-<img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/b933c5d4-9751-4f4c-9a0e-ffaaaef796aa" />
+<img width="450" alt="A2ZYNQ installed in the Apple IIe" src="https://github.com/user-attachments/assets/b933c5d4-9751-4f4c-9a0e-ffaaaef796aa" />
 
 A2ZYNQ is my port of the [A2FPGA](https://github.com/a2fpga/a2fpga_core)
 Multicard core to the **Smart Zynq SP**, a small Xilinx Zynq-7020 board with
